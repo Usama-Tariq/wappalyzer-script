@@ -1,0 +1,12 @@
+# Core data processing
+pandas>=2.2.0
+# Environment variable management
+python-dotenv>=1.0.0
+# Jupyter for development/testing
+jupyter>=1.0.0
+ipykernel>=6.29.0
+# Code quality tools
+ruff>=0.1.0
+black>=24.0.0
+# Optional: Progress bars (for development)
+tqdm>=4.66.0
