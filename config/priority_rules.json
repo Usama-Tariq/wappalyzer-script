@@ -1,0 +1,126 @@
+{
+  "enabled": true,
+  "unmatchedTier": 999,
+  "sort_columns": [
+    "_priority",
+    "Traffic rank"
+  ],
+  "sort_order": [
+    "asc",
+    "desc"
+  ],
+  "keep_priority_column": true,
+  "tiers": [
+    {
+      "tier": 1,
+      "description": "LinkedIn + Phone + All 3 Emails (safe, verified, regular)",
+      "conditions": {
+        "LinkedIn": {
+          "not_empty": true
+        },
+        "Phone number": {
+          "not_empty": true
+        },
+        "Email address (safe)": {
+          "not_empty": true
+        },
+        "Email address (verified)": {
+          "not_empty": true
+        },
+        "Email address": {
+          "not_empty": true
+        }
+      }
+    },
+    {
+      "tier": 2,
+      "description": "LinkedIn + Phone + Verified Emails (no safe email)",
+      "conditions": {
+        "LinkedIn": {
+          "not_empty": true
+        },
+        "Phone number": {
+          "not_empty": true
+        },
+        "Email address (verified)": {
+          "not_empty": true
+        },
+        "Email address": {
+          "not_empty": true
+        }
+      }
+    },
+    {
+      "tier": 3,
+      "description": "LinkedIn + Phone + Email",
+      "conditions": {
+        "LinkedIn": {
+          "not_empty": true
+        },
+        "Phone number": {
+          "not_empty": true
+        },
+        "Email address": {
+          "not_empty": true
+        }
+      }
+    },
+    {
+      "tier": 4,
+      "description": "LinkedIn + Phone",
+      "conditions": {
+        "LinkedIn": {
+          "not_empty": true
+        },
+        "Phone number": {
+          "not_empty": true
+        }
+      }
+    },
+    {
+      "tier": 5,
+      "description": "LinkedIn + All 3 Emails (no phone)",
+      "conditions": {
+        "LinkedIn": {
+          "not_empty": true
+        },
+        "Email address (safe)": {
+          "not_empty": true
+        },
+        "Email address (verified)": {
+          "not_empty": true
+        },
+        "Email address": {
+          "not_empty": true
+        }
+      }
+    },
+    {
+      "tier": 6,
+      "description": "LinkedIn + Verified Emails (no phone)",
+      "conditions": {
+        "LinkedIn": {
+          "not_empty": true
+        },
+        "Email address (verified)": {
+          "not_empty": true
+        },
+        "Email address": {
+          "not_empty": true
+        }
+      }
+    },
+    {
+      "tier": 7,
+      "description": "LinkedIn + Email",
+      "conditions": {
+        "LinkedIn": {
+          "not_empty": true
+        },
+        "Email address": {
+          "not_empty": true
+        }
+      }
+    }
+  ]
+}

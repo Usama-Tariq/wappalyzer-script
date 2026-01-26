@@ -77,11 +77,51 @@ All configuration is via environment variables in `.env` file:
 }
 ```
 
+## Priority Sorting (Optional)
+
+Apply priority-based sorting to output files based on contact data completeness.
+
+### Configuration
+
+Priority rules are defined in `config/priority_rules.json`. Enable in `.env`:
+
+```bash
+PRIORITY_ENABLED=true
+PRIORITY_RULES_FILE=/config/priority_rules.json
+PRIORITY_INPUT_CSV=/data/output/<input_file>.csv
+```
+
+### Usage
+
+```bash
+# Run analytics only
+make run
+
+# Run priority sorting only
+make priority
+
+# Run both (recommended)
+make run-full
+```
+
+### Priority Tiers
+
+Records are sorted by priority tier (1-7) based on contact field completeness, then by traffic rank (descending):
+
+1. LinkedIn + Phone + All 3 Emails
+2. LinkedIn + Phone + Verified Emails  
+3. LinkedIn + Phone + Email
+4. LinkedIn + Phone
+5. LinkedIn + All 3 Emails
+6. LinkedIn + Verified Emails
+7. LinkedIn + Email
+
 ## Output Files
 
 For each requested country:
-- `{COUNTRY}.csv` - Filtered and sorted data
-- `{COUNTRY}__summary.csv` - Summary statistics (totals, industry breakdown)
+- `{INPUT}__{COUNTRY}.csv` - Filtered and sorted data
+- `{INPUT}__{COUNTRY}__summary.csv` - Summary statistics (totals, industry breakdown)
+- `{INPUT}__{COUNTRY}_prioritized.csv` - Priority-sorted output (if enabled)
 
 ## Development
 
