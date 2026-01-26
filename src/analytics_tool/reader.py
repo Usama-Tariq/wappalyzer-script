@@ -114,6 +114,21 @@ OUTPUT_COLUMNS = [
 class CSVReader:
     """Chunked CSV reader with schema validation and type conversion."""
 
+    @staticmethod
+    def normalize_boolean_column(series: pd.Series, true_values: list[str]) -> pd.Series:
+        """
+        Normalize boolean column to Python boolean values.
+
+        Args:
+            series: Input pandas Series
+            true_values: List of values that should map to True (case-insensitive)
+
+        Returns:
+            Series with Python boolean (True/False) values
+        """
+        normalized = series.astype(str).str.strip().str.lower()
+        return normalized.isin(true_values)
+
     def __init__(self, file_path: Path, chunk_size: int = 50000, sample_rows: int = 0):
         """
         Initialize CSV reader.
@@ -209,11 +224,14 @@ class CSVReader:
                 self.total_rows_dropped_verified += dropped_verified
                 chunk = chunk[~invalid_verified]
 
-            # Convert boolean fields
-            chunk["On homepage"] = (
-                chunk["On homepage"].astype(str).str.lower() == "true"
+            # Convert boolean fields - normalize to Python booleans
+            # Accept "yes", "true", "1" (case-insensitive) as True, all other values as False
+            chunk["On homepage"] = self.normalize_boolean_column(
+                chunk["On homepage"], ["yes", "true", "1"]
             )
-            chunk["Responsive"] = chunk["Responsive"].astype(str).str.lower() == "true"
+            chunk["Responsive"] = self.normalize_boolean_column(
+                chunk["Responsive"], ["yes", "true", "1"]
+            )
 
             # Clean Country field (strip whitespace)
             chunk["Country"] = chunk["Country"].astype(str).str.strip()
